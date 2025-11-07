@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hello World GUI</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial;background:#f3f4f6;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+    .card{background:#fff;padding:24px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.08);text-align:center;width:320px}
+    button{padding:8px 12px;border-radius:8px;border:none;background:#0b84ff;color:white;font-weight:600;cursor:pointer}
+    input{padding:8px;border-radius:8px;border:1px solid #e6e9ef;width:100%;margin-bottom:10px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 id="greet">Hello, world!</h2>
+    <input id="name" placeholder="Tulis namamu..." />
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button id="say">Sapa</button>
+      <button id="reset" style="background:#6b7280">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('say');
+    const reset = document.getElementById('reset');
+    const name = document.getElementById('name');
+    const greet = document.getElementById('greet');
+
+    btn.addEventListener('click', () => {
+      const n = name.value.trim() || 'Dunia';
+      greet.textContent = `Hello, ${n}! 👋`;
+    });
+
+    reset.addEventListener('click', () => {
+      name.value = '';
+      greet.textContent = 'Hello, world!';
+    });
+  </script>
+</body>
+</html>
